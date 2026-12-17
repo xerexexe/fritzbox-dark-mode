@@ -1,11 +1,14 @@
 // ==UserScript==
 // @name         FRITZ!Box Dark Mode – Shadow DOM
 // @namespace    local.fritzbox.darkmode
-// @version      1.1.4
+// @version      1.1.5
 // @description  Dunkle Oberflächen, auch in Web-Komponenten. Mit Schalter und ohne externe Bibliotheken.
 // @match        *://fritz.box/*
 // @match        *://*.fritz.box/*
 // @match        *://192.168.178.1/*
+// @match        *://fritz.repeater/*
+// @match        *://*.fritz.repeater/*
+// @include      /^https?:\/\/(?:192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(?::\d+)?\//
 // @author       xerexexe
 // @license      MIT
 // @homepageURL  https://github.com/xerexexe/fritzbox-dark-mode
@@ -18,10 +21,64 @@
 // @grant        none
 // ==/UserScript==
 
-(() => {
+((installDarkMode) => {
     'use strict';
 
-    // Bei einer anderen Router-Adresse oben eine passende @match-Zeile ergänzen.
+    function isFritzHostname(hostname) {
+        return /(?:^|\.)fritz\.(?:box|repeater)$/i.test(hostname);
+    }
+
+    function hasFritzTitle(title) {
+        return /^FRITZ!(?:Box|Repeater)(?:\s+\d{3,4}(?:\s+[\w+.-]+)*)?$/i.test(title.trim());
+    }
+
+    function isFritzDocument() {
+        if (hasFritzTitle(document.title)) return true;
+        // An embedded, same-origin page may not have its own FRITZ! title.
+        try {
+            return window.parent !== window
+                && window.parent.location.origin === location.origin
+                && hasFritzTitle(window.parent.document.title);
+        } catch (_) {
+            return false;
+        }
+    }
+
+    // Standard FRITZ! hostnames retain the early document-start protection.
+    // On individually addressed devices, wait for the manufacturer's title
+    // before installing styles, hooking Shadow DOM or storing preferences.
+    if (isFritzHostname(location.hostname) || isFritzDocument()) {
+        installDarkMode();
+        return;
+    }
+    if (document.readyState !== 'loading') return;
+
+    const observer = new MutationObserver(checkDocument);
+
+    function stopWatching() {
+        observer.disconnect();
+        document.removeEventListener('DOMContentLoaded', checkDocument);
+    }
+
+    function checkDocument() {
+        if (isFritzDocument()) {
+            stopWatching();
+            installDarkMode();
+        } else if (document.readyState !== 'loading') {
+            stopWatching();
+        }
+    }
+
+    observer.observe(document, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+    });
+    document.addEventListener('DOMContentLoaded', checkDocument, { once: true });
+    checkDocument();
+})(function installDarkMode() {
+    'use strict';
+
     // Das alte Dark-Mode-Script bitte deaktivieren.
     const KEY = 'fritzbox-dark-mode-v3';
     const MARK = 'data-fbdm-v3';
@@ -562,7 +619,7 @@
         if (document.getElementById(UI_ID)) return;
         const host = document.createElement('div');
         host.id = UI_ID;
-        host.setAttribute('data-fbdm-version', '1.1.4');
+        host.setAttribute('data-fbdm-version', '1.1.5');
         owned.add(host);
         host.style.cssText = 'all:initial!important;position:fixed!important;right:14px!important;bottom:14px!important;z-index:2147483647!important;display:block!important;';
         const ui = host.attachShadow({ mode: 'closed' });
@@ -593,4 +650,4 @@
     });
     mountButton();
     schedule();
-})();
+});

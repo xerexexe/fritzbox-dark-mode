@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.1.5 — 2026-12-17
+
+- FRITZ!Repeater-Standardhostnamen und private IPv4-Adressen automatisch berücksichtigen.
+- Auf individuell adressierten Geräten den FRITZ!-Seitentitel abwarten, bevor Farben, Shadow DOM oder gespeicherte Einstellungen verändert werden.
+- Lokale URL- und Aktivierungstests bestanden; Prüfung auf einem echten Repeater steht noch aus.
+
 ## 1.1.4 — 2026-11-10
 
 - Bereits sichtbare Bereiche bleiben bei Klassen-/Stiländerungen, nachgeladenem CSS und Größenänderungen sichtbar. Verschobene bestehende Elemente werden nicht erneut ausgeblendet.

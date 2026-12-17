@@ -2,7 +2,7 @@
 
 Dunkle Oberflächen für die FRITZ!Box-Weboberfläche, einschließlich der gekapselten Web-Komponenten moderner FRITZ!OS-Versionen.
 
-**Version 1.1.4 · MIT-Lizenz · Community-Projekt**
+**Version 1.1.5 · MIT-Lizenz · Community-Projekt**
 
 [![Greasy Fork installs](https://img.shields.io/greasyfork/dt/602848?label=Greasy%20Fork%20installs)](https://greasyfork.org/de/scripts/602848-fritz-box-dark-mode-shadow-dom/stats)
 [![GitHub release downloads](https://img.shields.io/github/downloads/xerexexe/fritzbox-dark-mode/total?label=GitHub%20release%20downloads)](https://github.com/xerexexe/fritzbox-dark-mode/releases)
@@ -40,15 +40,11 @@ Hinweis für frühe Tester: Die erste Veröffentlichung wurde kurzzeitig als 3.2
 
 ## Adressen
 
-Standardmäßig läuft das Script über HTTP und HTTPS auf 'fritz.box', dessen Unterdomains und '192.168.178.1'.
+Standardmäßig läuft das Script über HTTP und HTTPS auf `fritz.box`, `fritz.repeater` sowie deren Unterdomains.
 
-Für eine abweichende IP-Adresse im Script-Kopf eine passende Zeile ergänzen, beispielsweise:
+Private IPv4-Adressen (192.168.0.0/16, 10.0.0.0/8 und 172.16.0.0/12) werden ebenfalls erfasst. Auf diesen Adressen wird die Darstellung erst verändert, wenn ein FRITZ!Box- oder FRITZ!Repeater-Seitentitel erkannt wurde. Andere Geräte werden nicht eingefärbt. Auf den Standard-Hostnamen bleibt der frühe Ladeschutz unverändert.
 
-```javascript
-// @match        *://192.168.188.1/*
-```
-
-Nur die tatsächlich verwendete Router-Adresse ergänzen.
+Bei individuellen Hostnamen oder IPv6-Adressen kann eine passende `@match`-Zeile ergänzt werden; auch dort wird ein FRITZ!-Seitentitel vorausgesetzt. Auf IP-Adressen kann die Erkennung einen kurzen hellen Start verursachen.
 
 ## Kompatibilität und Grenzen
 

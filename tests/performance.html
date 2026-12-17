@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Lokaler Performance-Test 1.1.1</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>FRITZ!Box</title>
 <script>
 const closedRoots=new WeakMap(), originalAttach=Element.prototype.attachShadow;
 Element.prototype.attachShadow=function(...args){const root=Reflect.apply(originalAttach,this,args);closedRoots.set(this,root);return root;};
