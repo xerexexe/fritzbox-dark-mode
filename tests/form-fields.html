@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FRITZ!Box</title>
+<style>
+* { box-sizing: border-box; }
+.v-text-field__wrapper { width: 120px; height: 40px; position: relative; }
+.v-text-field__notched-outline { position: absolute; inset: 0; display: flex; z-index: 0; }
+.v-text-field__notched-outline > div { flex: 1; border: 1px solid #ccc; }
+.v-text-field__inner-slot { position: relative; z-index: 1; width: 100%; height: 100%; }
+.v-text-field__inner-slot input { width: 100%; height: 100%; border: 0; background: #fff; }
+</style>
+<script src="../fritzbox-dark.user.js"></script>
+</head>
+<body>
+<div class="v-text-field">
+    <div class="v-text-field__wrapper">
+        <div class="v-text-field__notched-outline"><div></div><div></div></div>
+        <div class="v-text-field__inner-slot"><input type="text" data-v-input="true" aria-label="Testeingabe"></div>
+    </div>
+</div>
+<pre id="result">PENDING</pre>
+<script>
+const input = document.querySelector('input');
+const outline = document.querySelector('.v-text-field__notched-outline > div');
+const field = input.closest('.v-text-field');
+const check = (condition, name) => { if (!condition) throw new Error(name); };
+function run() {
+    try {
+        check(getComputedStyle(input).backgroundColor === 'rgba(0, 0, 0, 0)', 'Eingabehintergrund transparent');
+        check(getComputedStyle(outline).borderTopColor === 'rgb(112, 121, 133)', 'Sichtbare Rahmenfarbe');
+        field.classList.add('v-input--is-focused');
+        check(getComputedStyle(outline).borderTopColor === 'rgb(145, 191, 255)', 'Fokusrahmen');
+        field.classList.remove('v-input--is-focused');
+        field.classList.add('error--text');
+        check(getComputedStyle(outline).borderTopColor === 'rgb(255, 155, 155)', 'Fehlerrahmen');
+        document.querySelector('#result').textContent = 'PASS: 4 Formularprüfungen';
+    } catch (error) {
+        document.querySelector('#result').textContent = 'FAIL: ' + error.message;
+    }
+}
+setTimeout(run, 1200);
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FRITZ!Box Dark Mode – Shadow DOM
 // @namespace    local.fritzbox.darkmode
-// @version      1.1.6
+// @version      1.1.7
 // @description  Dunkle Oberflächen, auch in Web-Komponenten. Mit Schalter und ohne externe Bibliotheken.
 // @match        *://fritz.box/*
 // @match        *://*.fritz.box/*
@@ -206,7 +206,7 @@
             background-color:#25282d!important;
             border-radius:4px;
         }
-        .v-text-field .v-text-field__inner-slot input:not([type="checkbox"]):not([type="radio"]) {
+        .v-text-field .v-text-field__inner-slot input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="image"]) {
             background-color:transparent!important;
             color:#e4e7ec!important;
             caret-color:#e4e7ec!important;
@@ -669,7 +669,7 @@
         if (document.getElementById(UI_ID)) return;
         const host = document.createElement('div');
         host.id = UI_ID;
-        host.setAttribute('data-fbdm-version', '1.1.6');
+        host.setAttribute('data-fbdm-version', '1.1.7');
         owned.add(host);
         host.style.cssText = 'all:initial!important;position:fixed!important;right:14px!important;bottom:14px!important;z-index:2147483647!important;display:block!important;';
         const ui = host.attachShadow({ mode: 'closed' });

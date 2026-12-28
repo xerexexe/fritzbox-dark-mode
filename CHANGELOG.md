@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.1.7 — 2026-12-28
+
+- CSS-Prioritätskonflikt bei älteren FRITZ!OS-Textfeldern behoben: Der transparente Eingabehintergrund überlagert den Rahmen nicht mehr.
+- Feste Rahmen-, Fokus- und Fehlerfarben aus 1.1.6 bleiben erhalten.
+- Lokaler Chromium-Formularvergleich, JavaScript-Syntax sowie 30 URL- und Aktivierungstests bestanden; korrigierte Darstellung auf einer FRITZ!Box 7590 AX mit Chrome/Tampermonkey vom Nutzer bestätigt.
+
 ## 1.1.6 — 2026-12-28
 
 - Eingabefelder in älteren FRITZ!OS-Dialogen mit transparentem Eingabehintergrund und sichtbarer Umrandung versehen.
