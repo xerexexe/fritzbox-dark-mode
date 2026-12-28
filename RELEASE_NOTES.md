@@ -1,8 +1,7 @@
-FRITZ!Box Dark Mode 1.1.5 ergänzt die Adresserkennung für FRITZ!Repeater.
+FRITZ!Box Dark Mode 1.1.6 korrigiert die Darstellung älterer FRITZ!OS-Eingabefelder.
 
-- Standardhostnamen fritz.repeater und dessen Unterdomains.
-- Private IPv4-Adressen mit einer FRITZ!Box-/FRITZ!Repeater-Titelprüfung.
-- Andere Geräte werden nicht eingefärbt. Kein zusätzlicher Netzwerkzugriff durch das Script.
-- Auf IP-Adressen kann die Erkennung erst nach dem Erscheinen des Seitentitels beginnen.
+- Sichtbare Feldrahmen durch transparenten Eingabehintergrund.
+- Kontrastreichere Fokus-, Fehler- und deaktivierte Zustände.
+- Keine Änderungen an Routerfunktionen, URL-Erkennung oder dynamischem Farbfallback.
 
-Validierung: lokale URL- und Aktivierungstests bestanden; die visuelle Prüfung am echten Repeater steht noch aus.
+Validierung: JavaScript-Syntax und lokale URL- und Aktivierungstests bestanden; die visuelle Live-Prüfung der Änderung steht noch aus.

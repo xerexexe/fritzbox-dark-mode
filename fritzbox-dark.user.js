@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FRITZ!Box Dark Mode – Shadow DOM
 // @namespace    local.fritzbox.darkmode
-// @version      1.1.5
+// @version      1.1.6
 // @description  Dunkle Oberflächen, auch in Web-Komponenten. Mit Schalter und ohne externe Bibliotheken.
 // @match        *://fritz.box/*
 // @match        *://*.fritz.box/*
@@ -200,6 +200,56 @@
         select, textarea { background-color:#1b1d20!important; color:#e4e7ec!important; border-color:#4a515d!important; }
         input:disabled, textarea:disabled, select:disabled { color:#89929f!important; background-color:#25282d!important; }
         input::placeholder, textarea::placeholder { color:#9ca4b0!important; }
+        /* Legacy FRITZ!OS text fields have a separate, overlaid outline.
+           Keep the native input transparent so it cannot cover that outline. */
+        .v-text-field .v-text-field__wrapper {
+            background-color:#25282d!important;
+            border-radius:4px;
+        }
+        .v-text-field .v-text-field__inner-slot input:not([type="checkbox"]):not([type="radio"]) {
+            background-color:transparent!important;
+            color:#e4e7ec!important;
+            caret-color:#e4e7ec!important;
+        }
+        .v-text-field .v-text-field__notched-outline > div {
+            border-color:#707985!important;
+        }
+        .v-text-field:focus-within .v-text-field__notched-outline > div,
+        .v-text-field.v-input--is-focused .v-text-field__notched-outline > div {
+            border-color:#91bfff!important;
+        }
+        .v-text-field:focus-within .v-label,
+        .v-text-field .v-label.primary--text {
+            color:#91bfff!important;
+        }
+        .v-text-field .v-text-field__inner-slot input:focus-visible {
+            outline:none!important;
+        }
+        .v-text-field.v-input--is-disabled .v-text-field__wrapper,
+        .v-text-field.v-text-field--is-disabled .v-text-field__wrapper {
+            background-color:#202328!important;
+        }
+        .v-text-field .v-text-field__inner-slot input:disabled,
+        .v-text-field.v-input--is-disabled .v-label,
+        .v-text-field .v-label.v-label--is-disabled {
+            color:#a8afb9!important;
+            -webkit-text-fill-color:#a8afb9!important;
+        }
+        .v-text-field.v-input--is-disabled .v-text-field__notched-outline > div {
+            border-color:#454c56!important;
+        }
+        .v-text-field.error--text .v-text-field__notched-outline > div,
+        .v-text-field:has(input[aria-invalid="true"]) .v-text-field__notched-outline > div {
+            border-color:#ff9b9b!important;
+        }
+        .v-text-field .v-label.error--text,
+        .v-text-field.error--text .v-label,
+        .v-text-field .v-messages.error--text,
+        .v-text-field .v-messages.error--text *,
+        .v-text-field:has(input[aria-invalid="true"]) .v-label {
+            color:#ff9b9b!important;
+        }
+        select:disabled { color:#a8afb9!important; }
         .network-topology__ip-address, .network-topology__mesh-master { color:#a8afb9!important; }
         /* These colors mask line ends; white masks otherwise look like stray bars. */
         .topology { --background-color:#1b1d20!important; background-color:#1b1d20!important; }
@@ -619,7 +669,7 @@
         if (document.getElementById(UI_ID)) return;
         const host = document.createElement('div');
         host.id = UI_ID;
-        host.setAttribute('data-fbdm-version', '1.1.5');
+        host.setAttribute('data-fbdm-version', '1.1.6');
         owned.add(host);
         host.style.cssText = 'all:initial!important;position:fixed!important;right:14px!important;bottom:14px!important;z-index:2147483647!important;display:block!important;';
         const ui = host.attachShadow({ mode: 'closed' });

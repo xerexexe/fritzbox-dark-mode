@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.1.6 — 2026-12-28
+
+- Eingabefelder in älteren FRITZ!OS-Dialogen mit transparentem Eingabehintergrund und sichtbarer Umrandung versehen.
+- Fokus, deaktivierte Felder und Fehlermeldungen kontrastreicher darstellen.
+- Keine Veränderungen an Routerfunktionen oder am vorhandenen Farbfallback.
+- JavaScript-Syntax sowie lokale URL- und Aktivierungsprüfungen bestanden; Live-Prüfung der korrigierten Darstellung steht noch aus.
+
 ## 1.1.5 — 2026-12-17
 
 - FRITZ!Repeater-Standardhostnamen und private IPv4-Adressen automatisch berücksichtigen.
